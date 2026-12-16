@@ -1,5 +1,5 @@
-# Use Node.js 25 on Debian Bookworm (slim variant)
-FROM node:25-bookworm-slim
+# Use Node.js 24 (LTS) on Debian Bookworm (slim variant)
+FROM node:24-bookworm-slim
 
 # Set working directory
 WORKDIR /app
@@ -8,7 +8,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install production dependencies
-RUN npm ci --only=production
+RUN npm ci --omit=dev
 
 # Copy application code
 COPY server ./server
